@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="admin-dashboard">
+        <h1>Admin Dashboard</h1>
+        <p>Below are the messages submitted via the contact form.</p>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if messages|length == 0 %}
+            <p>No messages yet.</p>
+        {% else %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time (UTC)</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in messages %}
+                        <tr>
+                            <td>{{ m.time }}</td>
+                            <td>{{ m.name }}</td>
+                            <td>{{ m.email }}</td>
+                            <td>{{ m.message }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <form action="/admin/clear" method="post" style="margin-top:1rem;">
+                <button type="submit">Clear All Messages</button>
+            </form>
+        {% endif %}
+
+        <p><a href="/admin/logout">Logout</a> · <a href="/">View site</a></p>
+    </main>
+</body>
+</html>
